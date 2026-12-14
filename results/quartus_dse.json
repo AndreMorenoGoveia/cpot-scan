@@ -1,0 +1,80 @@
+{
+  "tool": [
+    "Quartus Prime Shell",
+    "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition",
+    "Copyright (C) 2025  Altera Corporation. All rights reserved."
+  ],
+  "device": "5CSEBA6U23I7",
+  "clock_constraint_mhz": 200,
+  "results": [
+    {
+      "name": "scan_cpot_s32_g10_round",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 0
+      },
+      "alms": 3299,
+      "registers": 1432,
+      "block_memory_bits": 0,
+      "m10k": 0,
+      "dsp_blocks": 48,
+      "fmax_mhz_slow100": 68.67,
+      "restricted_fmax_mhz_slow100": 68.67
+    },
+    {
+      "name": "scan_cpot_s16_g0_trunc",
+      "params": {
+        "N": 16,
+        "STATE_W": 16,
+        "GUARD": 0,
+        "ROUND": 0,
+        "DECAY": 0
+      },
+      "alms": 1513,
+      "registers": 1250,
+      "block_memory_bits": 0,
+      "m10k": 0,
+      "dsp_blocks": 24,
+      "fmax_mhz_slow100": 102.51,
+      "restricted_fmax_mhz_slow100": 102.51
+    },
+    {
+      "name": "scan_mult_q15_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1
+      },
+      "alms": 1873,
+      "registers": 1712,
+      "block_memory_bits": 0,
+      "m10k": 0,
+      "dsp_blocks": 80,
+      "fmax_mhz_slow100": 64.16,
+      "restricted_fmax_mhz_slow100": 64.16
+    },
+    {
+      "name": "scan_mult_q8_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1,
+        "A_FRAC": 8
+      },
+      "alms": 1986,
+      "registers": 1590,
+      "block_memory_bits": 0,
+      "m10k": 0,
+      "dsp_blocks": 80,
+      "fmax_mhz_slow100": 65.66,
+      "restricted_fmax_mhz_slow100": 65.66
+    }
+  ]
+}

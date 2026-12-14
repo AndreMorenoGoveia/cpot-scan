@@ -1,0 +1,9 @@
+build/
+data/
+__pycache__/
+*.pyc
+*.vcd
+*.log
+.ipynb_checkpoints/
+route.guide
+*.guide

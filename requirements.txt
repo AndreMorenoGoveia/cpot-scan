@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+torch>=2.2          # experiments (GPU recommended for experiments/ptq_mamba2.py)
+pandas>=2.0         # ptq_mamba2 prep (parquet)
+pyarrow>=14
+tokenizers>=0.15    # ptq_mamba2 prep
+matplotlib>=3.8
+huggingface_hub>=0.23

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "cpot-scan: shifting instead of multiplying in the selective scan of Mamba-2"
+authors:
+  - family-names: Goveia
+    given-names: André Moreno
+    affiliation: "Escola Politécnica, Universidade de São Paulo"
+license: MIT
+repository-code: "https://github.com/AndreMorenoGoveia/cpot-scan"
+preferred-citation:
+  type: article
+  title: "Shifting as an Alternative to Multiplication in Hardware Accelerators for Recurrent LLMs"
+  authors:
+    - family-names: Goveia
+      given-names: André Moreno
+  year: 2026
+  notes: "Under review"

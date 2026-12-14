@@ -1,0 +1,191 @@
+{
+  "pdk": "Nangate45 (FreePDK45), typical corner",
+  "flow": "Yosys + OpenROAD, detailed route + OpenRCX extraction",
+  "input_activity": 0.125,
+  "results": [
+    {
+      "synth_area_um2": 37416.092,
+      "design_area_um2": 41801.0,
+      "utilization": 0.51,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.00911,
+      "power_switching_w": 0.00748,
+      "power_leakage_w": 0.00097,
+      "power_total_w": 0.0176,
+      "name": "scan_cpot_s16_g0_trunc",
+      "params": {
+        "N": 16,
+        "STATE_W": 16,
+        "GUARD": 0,
+        "ROUND": 0,
+        "DECAY": 0
+      },
+      "period_ns": 2.5,
+      "fmax_mhz": 400.0,
+      "energy_pj_per_cycle": 44.00000000000001
+    },
+    {
+      "synth_area_um2": 37416.092,
+      "design_area_um2": 41801.0,
+      "utilization": 0.51,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.0057,
+      "power_switching_w": 0.00468,
+      "power_leakage_w": 0.00097,
+      "power_total_w": 0.0113,
+      "name": "scan_cpot_s16_g0_trunc",
+      "params": {
+        "N": 16,
+        "STATE_W": 16,
+        "GUARD": 0,
+        "ROUND": 0,
+        "DECAY": 0
+      },
+      "period_ns": 4.0,
+      "fmax_mhz": 250.0,
+      "energy_pj_per_cycle": 45.199999999999996
+    },
+    {
+      "synth_area_um2": 64138.984,
+      "design_area_um2": 73289.0,
+      "utilization": 0.52,
+      "wns_ns": -0.673193075894071,
+      "tns_ns": -328.95148158711714,
+      "power_internal_w": 0.0146,
+      "power_switching_w": 0.0123,
+      "power_leakage_w": 0.00175,
+      "power_total_w": 0.0286,
+      "drc_violations": 0,
+      "name": "scan_cpot_s32_g10_round",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 0
+      },
+      "period_ns": 2.5,
+      "fmax_mhz": 315.13997922053403,
+      "energy_pj_per_cycle": 71.50000000000001
+    },
+    {
+      "synth_area_um2": 108910.508,
+      "design_area_um2": 128280.0,
+      "utilization": 0.53,
+      "wns_ns": -0.11247603167199925,
+      "tns_ns": -43.93003418709856,
+      "power_internal_w": 0.0184,
+      "power_switching_w": 0.0181,
+      "power_leakage_w": 0.00317,
+      "power_total_w": 0.0396,
+      "drc_violations": 0,
+      "name": "scan_mult_q15_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1
+      },
+      "period_ns": 2.5,
+      "fmax_mhz": 382.7786314119768,
+      "energy_pj_per_cycle": 99.0
+    },
+    {
+      "synth_area_um2": 80700.144,
+      "design_area_um2": 93142.0,
+      "utilization": 0.52,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.0142,
+      "power_switching_w": 0.0127,
+      "power_leakage_w": 0.00225,
+      "power_total_w": 0.0292,
+      "drc_violations": 0,
+      "name": "scan_mult_q8_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1,
+        "A_FRAC": 8
+      },
+      "period_ns": 2.5,
+      "fmax_mhz": 400.0,
+      "energy_pj_per_cycle": 73.0
+    },
+    {
+      "synth_area_um2": 64138.984,
+      "design_area_um2": 72420.0,
+      "utilization": 0.51,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.00897,
+      "power_switching_w": 0.00758,
+      "power_leakage_w": 0.00172,
+      "power_total_w": 0.0183,
+      "drc_violations": 0,
+      "name": "scan_cpot_s32_g10_round",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 0
+      },
+      "period_ns": 4.0,
+      "fmax_mhz": 250.0,
+      "energy_pj_per_cycle": 73.2
+    },
+    {
+      "synth_area_um2": 108910.508,
+      "design_area_um2": 126603.0,
+      "utilization": 0.52,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.0112,
+      "power_switching_w": 0.0111,
+      "power_leakage_w": 0.0031,
+      "power_total_w": 0.0254,
+      "drc_violations": 0,
+      "name": "scan_mult_q15_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1
+      },
+      "period_ns": 4.0,
+      "fmax_mhz": 250.0,
+      "energy_pj_per_cycle": 101.6
+    },
+    {
+      "synth_area_um2": 80700.144,
+      "design_area_um2": 92622.0,
+      "utilization": 0.52,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "power_internal_w": 0.00884,
+      "power_switching_w": 0.00792,
+      "power_leakage_w": 0.00223,
+      "power_total_w": 0.019,
+      "drc_violations": 0,
+      "name": "scan_mult_q8_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1,
+        "A_FRAC": 8
+      },
+      "period_ns": 4.0,
+      "fmax_mhz": 250.0,
+      "energy_pj_per_cycle": 76.0
+    }
+  ]
+}

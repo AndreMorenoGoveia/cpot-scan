@@ -1,0 +1,16 @@
+{
+  "clock_mhz": 50,
+  "source": "real_vectors_1.3b.npz",
+  "results": {
+    "scan_cpot_s32_g10_round": {
+      "core_dynamic_mw": 64.06
+    },
+    "scan_mult_q15_s32_g10": {
+      "core_dynamic_mw": 48.64
+    },
+    "scan_mult_q8_s32_g10": {
+      "core_dynamic_mw": 48.45,
+      "confidence": "Low: user provided insufficient toggle rate data"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "simulator": "Icarus Verilog 12.0",
+  "tests": [
+    {
+      "test": "scan_cpot_s32_g10_round",
+      "checked": 2048,
+      "mismatches": 0
+    },
+    {
+      "test": "scan_cpot_s16_g0_trunc",
+      "checked": 2048,
+      "mismatches": 0
+    },
+    {
+      "test": "scan_mult_q15_s32_g10",
+      "checked": 2048,
+      "mismatches": 0
+    },
+    {
+      "test": "scan_mult_q8_s32_g10",
+      "checked": 2048,
+      "mismatches": 0
+    }
+  ],
+  "total_checked": 8192,
+  "total_mismatches": 0
+}

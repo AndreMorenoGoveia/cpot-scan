@@ -1,0 +1,101 @@
+{
+  "tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "flow": "synth_intel_alm -family cyclonev (to map_luts) + abc -lut 6",
+  "engine_K": 256,
+  "engine_M": 512,
+  "results": [
+    {
+      "name": "scan_cpot_s32_g10_round",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 0
+      },
+      "cells": {
+        "MISTRAL_ALUT2": 49,
+        "MISTRAL_ALUT3": 1000,
+        "MISTRAL_ALUT4": 690,
+        "MISTRAL_ALUT5": 274,
+        "MISTRAL_ALUT6": 1088,
+        "MISTRAL_ALUT_ARITH": 4144,
+        "MISTRAL_CLKBUF": 1,
+        "MISTRAL_FF": 2332,
+        "MISTRAL_MUL27X27": 16,
+        "MISTRAL_MUL9X9": 32
+      },
+      "luts": 3101,
+      "carry_cells": 4144,
+      "ffs": 2332,
+      "m10k": 0,
+      "mlab": 0,
+      "mul9x9": 32,
+      "mul18x18": 0,
+      "mul27x27": 16,
+      "dsp_blocks_est": 27
+    },
+    {
+      "name": "scan_cpot_s16_g0_trunc",
+      "params": {
+        "N": 16,
+        "STATE_W": 16,
+        "GUARD": 0,
+        "ROUND": 0,
+        "DECAY": 0
+      },
+      "cells": {
+        "MISTRAL_ALUT2": 17,
+        "MISTRAL_ALUT3": 472,
+        "MISTRAL_ALUT4": 354,
+        "MISTRAL_ALUT5": 256,
+        "MISTRAL_ALUT6": 576,
+        "MISTRAL_ALUT_ARITH": 1694,
+        "MISTRAL_CLKBUF": 1,
+        "MISTRAL_FF": 1590,
+        "MISTRAL_MUL18X18": 16,
+        "MISTRAL_MUL9X9": 16
+      },
+      "luts": 1675,
+      "carry_cells": 1694,
+      "ffs": 1590,
+      "m10k": 0,
+      "mlab": 0,
+      "mul9x9": 16,
+      "mul18x18": 16,
+      "mul27x27": 0,
+      "dsp_blocks_est": 14
+    },
+    {
+      "name": "scan_mult_q15_s32_g10",
+      "params": {
+        "N": 16,
+        "STATE_W": 32,
+        "GUARD": 10,
+        "ROUND": 1,
+        "DECAY": 1
+      },
+      "cells": {
+        "MISTRAL_ALUT2": 231,
+        "MISTRAL_ALUT3": 611,
+        "MISTRAL_ALUT4": 752,
+        "MISTRAL_ALUT5": 363,
+        "MISTRAL_ALUT6": 526,
+        "MISTRAL_ALUT_ARITH": 3402,
+        "MISTRAL_CLKBUF": 1,
+        "MISTRAL_FF": 2343,
+        "MISTRAL_MUL27X27": 32,
+        "MISTRAL_MUL9X9": 64
+      },
+      "luts": 2483,
+      "carry_cells": 3402,
+      "ffs": 2343,
+      "m10k": 0,
+      "mlab": 0,
+      "mul9x9": 64,
+      "mul18x18": 0,
+      "mul27x27": 32,
+      "dsp_blocks_est": 54
+    }
+  ]
+}
