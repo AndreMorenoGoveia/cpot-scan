@@ -91,6 +91,8 @@ def ptq():
         "PtqQfifteenMaxDiff": f(max(abs(x) for x in dq15)), "PtqQfifteenHolmMin": f(min(h15), 2),
         "PtqQeightGainMin": f(min(dq8)), "PtqQeightGainMax": f(max(dq8)),
         "PtqQeightHolmMax": f"{max(h8):.0e}".replace("e-0", "\\cdot10^{-").replace("e-", "\\cdot10^{-") + "}",
+        "PtqQfifteenPplMin": f(min(pr(k, "lane32ch_dfold_cpot", "lane32ch_dfold_q15") for k, _ in MODELS)),
+        "PtqQfifteenPplMax": f(max(pr(k, "lane32ch_dfold_cpot", "lane32ch_dfold_q15") for k, _ in MODELS)),
         "PtqQeightPplMin": f(min(pr(k, "lane32ch_dfold_q8", "lane32ch_dfold_cpot") for k, _ in MODELS)),
         "PtqQeightPplMax": f(max(pr(k, "lane32ch_dfold_q8", "lane32ch_dfold_cpot") for k, _ in MODELS)),
         "PtqSixteenDropMin": f(min(d16)), "PtqSixteenDropMax": f(max(d16)),
@@ -170,6 +172,9 @@ def hardware():
         "AsicEnergyCpot": f(en(c)), "AsicEnergyQfifteen": f(en(m15)), "AsicEnergyQeight": f(en(m8)),
         "AsicFmaxLoss": pct(asic[c]["fmax"], asic[m15]["fmax"]),
         "AsicPerStateCpot": f(en(c) / 16), "AsicPerStateQfifteen": f(en(m15) / 16),
+        # one Nemotron-3-Ultra Mamba layer: ~2^21 state elements per token, 16 per lane step, 10 pJ SRAM each (Horowitz)
+        "LayerUjCpot": f(2**17 * en(c) * 1e-6), "LayerUjQfifteen": f(2**17 * en(m15) * 1e-6),
+        "LayerUjSram": f(2**21 * 10 * 1e-6),
         "AsicSaveWithSram": f"{100 * (1 - (en(c) / 16 + 10) / (en(m15) / 16 + 10)):.0f}",
         "BoardPassMhz": str(max(ok)), "BoardFailMhz": str(min(bad)), "BoardBuilds": str(len(sta["cpot"])),
         "BoardStaCpot": f(sta["cpot"].mean()), "BoardStaMult": f(sta["mult"].mean()),
