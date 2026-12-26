@@ -67,7 +67,8 @@ def simulate(tb: str, srcs, params: dict, tag: str) -> dict:
     return r
 
 
-def test_scan(rng, cfg: ScanCfg, name, N=16, ns=4, T=512):
+def test_scan(rng, cfg: ScanCfg, name, N=16, ns=4, T=512, rtl_round=None):
+    """rtl_round overrides the RTL ROUND parameter only (mutation test: golden rounds, RTL truncates)."""
     toks, ys = [], []
     for _ in range(ns):
         x = rng.integers(-128, 128, size=T)
@@ -91,7 +92,7 @@ def test_scan(rng, cfg: ScanCfg, name, N=16, ns=4, T=512):
     write_lines(yf, ys)
     return simulate("tb_scan", ["scan_lane.v", "adder_tree.v"],
                     {"N": N, "STATE_W": cfg.state_w, "GUARD": cfg.guard,
-                     "ROUND": int(cfg.round_shift), "DECAY": int(cfg.decay == "mult"), "A_FRAC": cfg.a_frac,
+                     "ROUND": int(cfg.round_shift if rtl_round is None else rtl_round), "DECAY": int(cfg.decay == "mult"), "A_FRAC": cfg.a_frac,
                      "Y_W": cfg.y_w, "NS": ns, "T": T, "TF": tf, "YF": yf}, f"scan_{name}")
 
 
@@ -105,13 +106,17 @@ def main():
     results.append(test_scan(rng, ScanCfg(decay="mult"), "mult_q15_s32_g10"))
     results.append(test_scan(rng, ScanCfg(decay="mult", a_frac=8), "mult_q8_s32_g10"))
     total = sum(r["mismatches"] for r in results)
+    mutant = test_scan(rng, ScanCfg(), "mutant_cpot_s32_g10_noround", rtl_round=0)
+    killed = mutant["mismatches"] > 0
+    print(f"  mutation test (rounding removed from RTL): {'detected' if killed else 'NOT detected'}")
     out = os.path.join(RESULTS, "rtl_verification.json")
     with open(out, "w") as f:
         json.dump({"simulator": "Icarus Verilog 12.0", "tests": results,
                    "total_checked": sum(r["checked"] for r in results),
-                   "total_mismatches": total}, f, indent=2)
+                   "total_mismatches": total,
+                   "mutant_no_round": {**mutant, "detected": killed}}, f, indent=2)
     print(f"[{'OK' if total == 0 else 'FAIL'}] total mismatches = {total} -> {out}")
-    raise SystemExit(0 if total == 0 else 1)
+    raise SystemExit(0 if total == 0 and killed else 1)
 
 
 if __name__ == "__main__":

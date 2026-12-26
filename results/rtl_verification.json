@@ -23,5 +23,11 @@
     }
   ],
   "total_checked": 8192,
-  "total_mismatches": 0
+  "total_mismatches": 0,
+  "mutant_no_round": {
+    "test": "scan_mutant_cpot_s32_g10_noround",
+    "checked": 2048,
+    "mismatches": 851,
+    "detected": true
+  }
 }

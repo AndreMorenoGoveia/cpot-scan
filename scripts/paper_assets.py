@@ -179,6 +179,8 @@ def hardware():
     }
     v = load("rtl_verification.json")
     m["VerTotal"] = f(v["total_checked"], 0)
+    m["MutantDiff"] = f(v["mutant_no_round"]["mismatches"], 0)
+    m["MutantChecked"] = f(v["mutant_no_round"]["checked"], 0)
     return m
 
 
