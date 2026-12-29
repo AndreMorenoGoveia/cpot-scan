@@ -278,13 +278,38 @@ def vectors(args, T=1024, N=16):
     print(f"{name}: layer {i} head {h} channel {p} states {n.tolist()} mean k {best[0]:.2f} -> {out}")
 
 
+def abar(args, windows=4):
+    """Distribution of the exact decay exp(dt*A) over (layer, token, head) on WikiText-2 test.
+    Each sample stands for P*N multiplications by the same coefficient. Writes results/abar_stats.json."""
+    toks = torch.from_numpy(np.load(os.path.join(DATA, "wikitext2_test.npy"))[: windows * SEQ].astype(np.int64))
+    edges, out = [0, 0.5, 0.9, 0.99, 0.999, 1.0], {}
+    for name in args.models:
+        m = Mamba2LM(os.path.join(DATA, f"mamba2-{name}"), "cuda")
+        samples, scan = [], m._scan
+        m._scan = lambda i, x, Bm, Cm, dt, A: (samples.append(torch.exp(dt * A).flatten().double().cpu()),
+                                               scan(i, x, Bm, Cm, dt, A))[1]
+        m.hidden(toks.view(windows, SEQ).cuda())
+        a = torch.cat(samples).numpy()
+        kq = -np.log2(np.clip(1 - a, 2.0 ** -20, 1))          # equivalent CPoT exponent, k = -log2(1 - Abar)
+        hist, _ = np.histogram(kq, bins=40, range=(0, 20))
+        tau = -1 / np.log(np.clip(a, 1e-12, 1 - 1e-12))
+        out[name] = {"n": int(a.size), "hist_k_edges": [0, 20, 40], "hist_k": (hist / a.size).tolist(),
+                     "frac": {f"{lo}-{hi}": float(((a >= lo) & (a < hi)).mean()) for lo, hi in zip(edges[:-1], edges[1:])},
+                     "abar_pct": {p: float(np.percentile(a, p)) for p in (10, 25, 50, 75, 90)},
+                     "tau_pct": {p: float(np.percentile(tau, p)) for p in (10, 25, 50, 75, 90)}}
+        print(name, out[name]["frac"], flush=True)
+        del m
+        torch.cuda.empty_cache()
+    json.dump(out, open(os.path.join(RESULTS, "abar_stats.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "run", "vectors"])
+    ap.add_argument("cmd", choices=["prep", "run", "vectors", "abar"])
     ap.add_argument("--models", nargs="+", default=MODELS)
     ap.add_argument("--variants", nargs="+", default=VARIANTS, choices=VARIANTS)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lambada-batch", type=int, default=64)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    {"prep": prep, "run": run, "vectors": vectors}[a.cmd](*([] if a.cmd == "prep" else [a]))
+    {"prep": prep, "run": run, "vectors": vectors, "abar": abar}[a.cmd](*([] if a.cmd == "prep" else [a]))

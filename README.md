@@ -53,12 +53,13 @@ make test          # golden-model self-test, RTL vs golden model, whole board be
 | Dead zone, SQNR, impulse response | `make numerics` | `long_range_results.json` | CPU |
 | Models trained with the lane arithmetic | `make ablation` | `ablation_*.json` | GPU |
 | Pretrained Mamba-2, LAMBADA and WikiText-2 | `scripts/download_ptq.sh && make ptq ptq-stats` | `ptq_*.json`, `ptq_stats.json` | GPU, ~6 GB |
+| Decay distribution of pretrained Mamba-2 (Fig. 1a) | `python -m experiments.ptq_mamba2 abar` | `abar_stats.json` | GPU, after `download_ptq.sh` |
 | RTL verification | `make verify` | `rtl_verification.json` | Icarus |
 | FPGA resources and timing | `make quartus` | `quartus_dse.json` | Quartus Prime Lite |
 | FPGA power, real-data activity | `make fpga-power` | `fpga_power_real.json` | Quartus |
 | ASIC area, timing, energy | `make asic asic-power` | `asic_nangate45.json`, `asic_power_real.json` | Yosys, OpenROAD, Nangate45 |
 | On-board test | `make board` | `board_de0cv.json` | DE0-CV, USB-Blaster |
-| Paper tables and macros | `python -m scripts.paper_assets OUT_DIR` | `OUT_DIR/*.tex` | |
+| Paper tables, macros and figure data | `python -m scripts.paper_assets OUT_DIR` | `OUT_DIR/*.tex`, `OUT_DIR/*.dat` | |
 
 Tools used for the paper: Icarus Verilog 12.0, Quartus Prime Lite 25.1std, Yosys and OpenROAD
 from OpenROAD-flow-scripts with the Nangate45 platform, PyTorch 2.10 on an NVIDIA RTX PRO 6000.

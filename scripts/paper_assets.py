@@ -195,9 +195,46 @@ def numerics():
     return {"SqnrLegacy": f(e4["legacy_s16_g0_trunc"]["sqnr_mean_db"]),
             "SqnrProposed": f(e4["proposed_s32_g10_round"]["sqnr_mean_db"]),
             "SqnrMult": f(e4["mult_q15_s32_g10"]["sqnr_mean_db"]),
-            "ImpLegacy": f(e3["legacy_s16_g0_trunc"]["12"]["h_over_ideal_at_4tau"])}
+            "ImpLegacy": f(e3["legacy_s16_g0_trunc"]["12"]["h_over_ideal_at_4tau"]),
+            "ImpIdealPct": f(100 * e3["proposed_s32_g10_round"]["12"]["final_ideal"] / e3["legacy_s16_g0_trunc"]["12"]["final_h"])}
+
+
+def abar_stats():
+    a = load("abar_stats.json")
+    above = lambda r, lo: 100 * sum(v for k, v in r["frac"].items() if float(k.split("-")[0]) >= lo)
+    rng = lambda g: (f(min(map(g, a.values())), 0), f(max(map(g, a.values())), 0))
+    m = {}
+    for tag, lo in (("Nine", 0.9), ("Mille", 0.999)):
+        m[f"AbarFrac{tag}Min"], m[f"AbarFrac{tag}Max"] = rng(lambda r: above(r, lo))
+    m["AbarMedianMin"], m["AbarMedianMax"] = (f(min(r["abar_pct"]["50"] for r in a.values()), 2),
+                                              f(max(r["abar_pct"]["50"] for r in a.values()), 2))
+    m["AbarTauMedMin"], m["AbarTauMedMax"] = rng(lambda r: r["tau_pct"]["50"])
+    return m
+
+
+def fig_data():
+    """Data files for Fig. 3: (a) measured decay histogram, (b) impulse response of the integer state."""
+    from scan.golden import LEGACY_16, PROPOSED_32, _shr
+    a = load("abar_stats.json")
+    lo, hi, n = a["1.3b"]["hist_k_edges"]
+    rows = ["k " + " ".join("m" + name.replace(".", "") for name in a)]
+    for i in range(n):
+        rows.append(f"{lo + (i + 0.5) * (hi - lo) / n:.3f} " + " ".join(f"{100 * r['hist_k'][i]:.3f}" for r in a.values()))
+    write("fig_hist.dat", "\n".join(rows) + "\n")
+    k, bx = 12, 64 * 64                                   # same impulse as long_range_results.json E3
+    tau, traj = 2 ** k, {}
+    for name, cfg in (("s16", LEGACY_16), ("s32", PROPOSED_32)):
+        h, t = np.array([bx << cfg.guard], dtype=np.int64), []
+        for _ in range(4 * tau + 1):
+            t.append(h[0] / (1 << cfg.guard) / bx)
+            h = np.clip(h - _shr(h, np.array([k]), cfg.round_shift), -(1 << (cfg.state_w - 1)), (1 << (cfg.state_w - 1)) - 1)
+        traj[name] = t
+    steps = range(0, 4 * tau + 1, tau // 32)
+    write("fig_impulse.dat", "t ideal s16 s32\n" + "".join(
+        f"{i / tau:.4f} {(1 - 2.0 ** -k) ** i:.5f} {traj['s16'][i]:.5f} {traj['s32'][i]:.5f}\n" for i in steps))
 
 
 if __name__ == "__main__":
-    m = {**ptq(), **hardware(), **numerics()}
+    fig_data()
+    m = {**ptq(), **hardware(), **numerics(), **abar_stats()}
     write("macros.tex", "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
